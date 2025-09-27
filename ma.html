@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>नवरात्रि स्पेशल</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    overflow: hidden;
+    color: white;
+  }
+
+  /* Landing Page */
+  #landing {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: url('Maa.png') no-repeat center center/cover;
+    text-align: center;
+  }
+
+  #landing h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    animation: fadeInDown 2s ease;
+  }
+
+  #landing h2 {
+    font-size: 2rem;
+    margin: 10px 0;
+    animation: glow 2s infinite alternate;
+  }
+
+  #landing button {
+    padding: 20px 50px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(45deg, #ff9800, #f44336);
+    color: white;
+    cursor: pointer;
+    animation: bounce 2s infinite alternate;
+  }
+
+  #landing button:hover {
+    background: linear-gradient(45deg, #f44336, #ff9800);
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px yellow; }
+    to { text-shadow: 0 0 20px red; }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-15px) scale(1.05); }
+  }
+
+  /* Main Page */
+  #mainPage {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    background: url('2nd.png') no-repeat center center/cover;
+    background-size: cover;
+    position: relative;
+  }
+
+  /* Right Panel (Half Screen) */
+  .rightPanel {
+    width: 50%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 20px;
+    box-sizing: border-box;
+    margin-left: auto; /* right side align */
+  }
+
+  .mataBox {
+    background: rgba(255,255,255,0.15);
+    border-radius: 15px;
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+  }
+
+  .mataBox img {
+    width: 100%;
+    height: 100px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid #f44336;
+    margin-bottom: 5px;
+  }
+
+  .mataBox h3, .mataBox p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+  }
+
+  .mataBox:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.25);
+  }
+
+  /* Overlay full screen */
+  .overlay {
+    position: fixed;
+    top:0; left:0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(3px);
+    color: white;
+    padding: 40px;
+    box-sizing: border-box;
+  }
+
+  .overlay .leftContent {
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .overlay .leftContent img {
+    width: 100%;
+    border-radius: 15px;
+    border: 3px solid #ff9800;
+    object-fit: cover;
+  }
+
+  .overlay .rightContent {
+    width: 45%;
+    padding: 20px;
+  }
+
+  .overlay .rightContent h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .overlay .rightContent p {
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .closeOverlay {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    padding: 8px 15px;
+    background: red;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<!-- Landing Page -->
+<div id="landing">
+  <h1>आपको नवरात्रि की हार्दिक शुभकामनाएँ 🙏</h1>
+  <h2>जय माता दी</h2>
+  <button onclick="goToMain()">माँ</button>
+</div>
+
+<!-- Main Page -->
+<div id="mainPage">
+  <!-- Right Panel -->
+  <div class="rightPanel" id="rightPanel">
+    <!-- 9 boxes injected by JS -->
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay">
+    <button class="closeOverlay" onclick="closeOverlay()">X</button>
+    <div class="leftContent">
+      <img id="overlayImg" src="" alt="माता जी">
+    </div>
+    <div class="rightContent">
+      <h2 id="overlayName"></h2>
+      <p id="overlayDay"></p>
+      <p id="overlayText1"></p>
+      <p id="overlayText2"></p>
+      <p id="overlayText3"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const mataData = [
+  { name: "शैलपुत्री माता", day: "प्रथम नवरात्रि", image: "Navratri_Day_1.webp", details: ["यह माता शक्ति और धैर्य की प्रतीक हैं।", "उनकी पूजा से मन की शांति मिलती है।", "शैलपुत्री माता हिमालय की पुत्री मानी जाती हैं।"] },
+  { name: "ब्रह्मचारिणी माता", day: "द्वितीय नवरात्रि", image: "Navratri_Day_2.webp", details: ["ब्रह्मचारिणी माता तप और संयम की देवी हैं।", "उनकी पूजा से ज्ञान और बल की प्राप्ति होती है।", "वे असीम शक्ति की देवी हैं।"] },
+  { name: "चंद्रघंटा माता", day: "तृतीया नवरात्रि", image: "3rd ma.avif", details: ["चंद्रघंटा माता शांति और साहस की प्रतीक हैं।", "उनकी पूजा से डर और नकारात्मकता दूर होती है।", "वे वीरता की देवी मानी जाती हैं।"] },
+  { name: "कूष्मांडा माता", day: "चतुर्थी नवरात्रि", image: "Navratri_Day_4.webp", details: ["कूष्मांडा माता सृष्टि की रचनाकार मानी जाती हैं।", "उनकी पूजा से स्वास्थ्य और ऊर्जा मिलती है।", "वे ब्रह्मांड की देवी हैं।"] },
+  { name: "स्कंदमाता", day: "पंचमी नवरात्रि", image: "day-5.jpg", details: ["स्कंदमाता कार्तिकेय की माता हैं।", "उनकी पूजा से मातृत्व और प्रेम बढ़ता है।", "वे मातृत्व की प्रतीक हैं।"] },
+  { name: "कात्यायनी माता", day: "षष्ठी नवरात्रि", image: "6-day.jpg", details: ["कात्यायनी माता तेजस्वी और पराक्रमी हैं।", "उनकी पूजा से शक्ति और साहस मिलता है।", "वे देवी दुर्गा का रूप हैं।"] },
+  { name: "कालरात्रि माता", day: "सप्तमी नवरात्रि", image: "navratri-day-7.avif", details: ["कालरात्रि माता अंधकार का नाश करती हैं।", "उनकी पूजा से भय दूर होता है।", "वे शक्ति और सुरक्षा की देवी हैं।"] },
+  { name: "महागौरी माता", day: "अष्टमी नवरात्रि", image: "Maa-Mahagauri-8.avif", details: ["महागौरी माता शांति और शुद्धि की देवी हैं।", "उनकी पूजा से रोग और नकारात्मकता दूर होती है।", "वे सुंदरता और पवित्रता की देवी हैं।"] },
+  { name: "सिद्धिदात्री माता", day: "नवमी नवरात्रि", image: "nav-9.webp", details: ["सिद्धिदात्री माता सभी सिद्धियों की प्रदाता हैं।", "उनकी पूजा से सफलता और समृद्धि मिलती है।", "वे ज्ञान और शक्ति की देवी हैं।"] },
+];
+
+const rightPanel = document.getElementById('rightPanel');
+const overlay = document.getElementById('overlay');
+
+function goToMain(){
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('mainPage').style.display = 'flex';
+  loadBoxes();
+}
+
+function loadBoxes(){
+  mataData.forEach(mata => {
+    const box = document.createElement('div');
+    box.className = 'mataBox';
+    box.innerHTML = `
+      <img src="${mata.image}" alt="${mata.name}">
+      <h3>${mata.name}</h3>
+      <p>${mata.day}</p>
+    `;
+    box.onclick = () => showOverlay(mata);
+    rightPanel.appendChild(box);
+  });
+}
+
+function showOverlay(mata){
+  document.getElementById('overlayImg').src = mata.image;
+  document.getElementById('overlayName').innerText = mata.name;
+  document.getElementById('overlayDay').innerText = mata.day;
+  document.getElementById('overlayText1').innerText = mata.details[0];
+  document.getElementById('overlayText2').innerText = mata.details[1];
+  document.getElementById('overlayText3').innerText = mata.details[2];
+  overlay.style.display = 'flex';
+}
+
+function closeOverlay(){
+  overlay.style.display = 'none';
+}
+</script>
+</body>
+</html>
