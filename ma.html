@@ -1,263 +1,322 @@
 <!DOCTYPE html>
 <html lang="hi">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>नवरात्रि स्पेशल</title>
-<style>
-  body {
-    margin: 0;
-    font-family: 'Noto Sans Devanagari', sans-serif;
-    overflow: hidden;
-    color: white;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>नवरात्रि स्पेशल</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      overflow: hidden;
+      color: white;
+    }
 
-  /* Landing Page */
-  #landing {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    background: url('Maa.png') no-repeat center center/cover;
-    text-align: center;
-  }
+    /* Landing Page */
+    #landing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: url('Maa.png') no-repeat center center/cover;
+      text-align: center;
+    }
 
-  #landing h1 {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    animation: fadeInDown 2s ease;
-  }
+    #landing h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      animation: fadeInDown 2s ease;
+    }
 
-  #landing h2 {
-    font-size: 2rem;
-    margin: 10px 0;
-    animation: glow 2s infinite alternate;
-  }
+    #landing h2 {
+      font-size: 2rem;
+      margin: 10px 0;
+      animation: glow 2s infinite alternate;
+    }
 
-  #landing button {
-    padding: 20px 50px;
-    font-size: 1.5rem;
-    border: none;
-    border-radius: 40px;
-    background: linear-gradient(45deg, #ff9800, #f44336);
-    color: white;
-    cursor: pointer;
-    animation: bounce 2s infinite alternate;
-  }
+    /* Button */
+    #landing button {
+      padding: 25px 60px;
+      /* size bada */
+      font-size: 1.8rem;
+      /* font size bada */
+      border: none;
+      border-radius: 40px;
+      background: linear-gradient(45deg, #ff9800, #f44336);
+      color: white;
+      cursor: pointer;
+      animation: bounce 2s infinite alternate;
+    }
 
-  #landing button:hover {
-    background: linear-gradient(45deg, #f44336, #ff9800);
-  }
+    #landing button:hover {
+      background: linear-gradient(45deg, #f44336, #ff9800);
+    }
 
-  @keyframes glow {
-    from { text-shadow: 0 0 10px yellow; }
-    to { text-shadow: 0 0 20px red; }
-  }
+    /* Click Here Text */
+    .clickText {
+      font-size: 0.9rem;
+      margin-top: 10px;
+      color: #fff;
+      opacity: 0.8;
+      animation: glowText 2s infinite alternate;
+    }
 
-  @keyframes fadeInDown {
-    from { opacity: 0; transform: translateY(-50px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px yellow;
+      }
 
-  @keyframes bounce {
-    from { transform: translateY(0); }
-    to { transform: translateY(-15px) scale(1.05); }
-  }
+      to {
+        text-shadow: 0 0 20px red;
+      }
+    }
 
-  /* Main Page */
-  #mainPage {
-    display: none;
-    width: 100%;
-    height: 100vh;
-    display: flex;
-    background: url('2nd.png') no-repeat center center/cover;
-    background-size: cover;
-    position: relative;
-  }
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
 
-  /* Right Panel (Half Screen) */
-  .rightPanel {
-    width: 50%;
-    height: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    padding: 20px;
-    box-sizing: border-box;
-    margin-left: auto; /* right side align */
-  }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-  .mataBox {
-    background: rgba(255,255,255,0.15);
-    border-radius: 15px;
-    text-align: center;
-    padding: 10px;
-    cursor: pointer;
-    transition: transform 0.3s, background 0.3s;
-  }
+    @keyframes bounce {
+      from {
+        transform: translateY(0);
+      }
 
-  .mataBox img {
-    width: 100%;
-    height: 100px;
-    border-radius: 10px;
-    object-fit: cover;
-    border: 2px solid #f44336;
-    margin-bottom: 5px;
-  }
+      to {
+        transform: translateY(-15px) scale(1.05);
+      }
+    }
 
-  .mataBox h3, .mataBox p {
-    margin: 5px 0;
-    font-size: 0.9rem;
-  }
+    @keyframes glowText {
+      from {
+        text-shadow: 0 0 5px #ff9800;
+      }
 
-  .mataBox:hover {
-    transform: scale(1.05);
-    background: rgba(255,255,255,0.25);
-  }
+      to {
+        text-shadow: 0 0 15px #f44336;
+      }
+    }
 
-  /* Overlay full screen */
-  .overlay {
-    position: fixed;
-    top:0; left:0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.7);
-    display: none;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    z-index: 100;
-    backdrop-filter: blur(3px);
-    color: white;
-    padding: 40px;
-    box-sizing: border-box;
-  }
+    /* Main Page */
+    #mainPage {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      background: url('2nd.png') no-repeat center center/cover;
+      background-size: cover;
+      position: relative;
+    }
 
-  .overlay .leftContent {
-    width: 45%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+    /* Right Panel (Half Screen) */
+    .rightPanel {
+      width: 50%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      padding: 20px;
+      box-sizing: border-box;
+      margin-left: auto;
+      /* right side align */
+    }
 
-  .overlay .leftContent img {
-    width: 100%;
-    border-radius: 15px;
-    border: 3px solid #ff9800;
-    object-fit: cover;
-  }
+    .mataBox {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      text-align: center;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
 
-  .overlay .rightContent {
-    width: 45%;
-    padding: 20px;
-  }
+    .mataBox img {
+      width: 100%;
+      height: 100px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid #f44336;
+      margin-bottom: 5px;
+    }
 
-  .overlay .rightContent h2 {
-    font-size: 2rem;
-    margin-bottom: 10px;
-  }
+    .mataBox h3,
+    .mataBox p {
+      margin: 5px 0;
+      font-size: 0.9rem;
+    }
 
-  .overlay .rightContent p {
-    line-height: 1.5;
-    margin-bottom: 10px;
-  }
+    .mataBox:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.25);
+    }
 
-  .closeOverlay {
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    padding: 8px 15px;
-    background: red;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    color: white;
-    font-weight: bold;
-  }
-</style>
+    /* Overlay full screen */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      backdrop-filter: blur(3px);
+      color: white;
+      padding: 40px;
+      box-sizing: border-box;
+    }
+
+    .overlay .leftContent {
+      width: 45%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .overlay .leftContent img {
+      width: 100%;
+      border-radius: 15px;
+      border: 3px solid #ff9800;
+      object-fit: cover;
+    }
+
+    .overlay .rightContent {
+      width: 45%;
+      padding: 20px;
+    }
+
+    .overlay .rightContent h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .overlay .rightContent p {
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .closeOverlay {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      padding: 8px 15px;
+      background: red;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- Landing Page -->
-<div id="landing">
-  <h1>आपको नवरात्रि की हार्दिक शुभकामनाएँ 🙏</h1>
-  <h2>जय माता दी</h2>
-  <button onclick="goToMain()">माँ</button>
-</div>
-
-<!-- Main Page -->
-<div id="mainPage">
-  <!-- Right Panel -->
-  <div class="rightPanel" id="rightPanel">
-    <!-- 9 boxes injected by JS -->
+  <!-- Landing Page -->
+  <div id="landing">
+    <h1>आपको नवरात्रि की हार्दिक शुभकामनाएँ 🙏</h1>
+    <h2>जय माता दी</h2>
+    <button onclick="goToMain()">माँ</button>
+    <p class="clickText">Click Here</p>
   </div>
 
-  <!-- Overlay -->
-  <div class="overlay" id="overlay">
-    <button class="closeOverlay" onclick="closeOverlay()">X</button>
-    <div class="leftContent">
-      <img id="overlayImg" src="" alt="माता जी">
+  <!-- Main Page -->
+  <div id="mainPage">
+    <!-- Right Panel -->
+    <div class="rightPanel" id="rightPanel">
+      <!-- 9 boxes injected by JS -->
     </div>
-    <div class="rightContent">
-      <h2 id="overlayName"></h2>
-      <p id="overlayDay"></p>
-      <p id="overlayText1"></p>
-      <p id="overlayText2"></p>
-      <p id="overlayText3"></p>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay">
+      <button class="closeOverlay" onclick="closeOverlay()">X</button>
+      <div class="leftContent">
+        <img id="overlayImg" src="" alt="माता जी">
+      </div>
+      <div class="rightContent">
+        <h2 id="overlayName"></h2>
+        <p id="overlayDay"></p>
+        <p id="overlayText1"></p>
+        <p id="overlayText2"></p>
+        <p id="overlayText3"></p>
+      </div>
     </div>
   </div>
-</div>
 
-<script>
-const mataData = [
-  { name: "शैलपुत्री माता", day: "प्रथम नवरात्रि", image: "Navratri_Day_1.webp", details: ["यह माता शक्ति और धैर्य की प्रतीक हैं।", "उनकी पूजा से मन की शांति मिलती है।", "शैलपुत्री माता हिमालय की पुत्री मानी जाती हैं।"] },
-  { name: "ब्रह्मचारिणी माता", day: "द्वितीय नवरात्रि", image: "Navratri_Day_2.webp", details: ["ब्रह्मचारिणी माता तप और संयम की देवी हैं।", "उनकी पूजा से ज्ञान और बल की प्राप्ति होती है।", "वे असीम शक्ति की देवी हैं।"] },
-  { name: "चंद्रघंटा माता", day: "तृतीया नवरात्रि", image: "3rd ma.avif", details: ["चंद्रघंटा माता शांति और साहस की प्रतीक हैं।", "उनकी पूजा से डर और नकारात्मकता दूर होती है।", "वे वीरता की देवी मानी जाती हैं।"] },
-  { name: "कूष्मांडा माता", day: "चतुर्थी नवरात्रि", image: "Navratri_Day_4.webp", details: ["कूष्मांडा माता सृष्टि की रचनाकार मानी जाती हैं।", "उनकी पूजा से स्वास्थ्य और ऊर्जा मिलती है।", "वे ब्रह्मांड की देवी हैं।"] },
-  { name: "स्कंदमाता", day: "पंचमी नवरात्रि", image: "day-5.jpg", details: ["स्कंदमाता कार्तिकेय की माता हैं।", "उनकी पूजा से मातृत्व और प्रेम बढ़ता है।", "वे मातृत्व की प्रतीक हैं।"] },
-  { name: "कात्यायनी माता", day: "षष्ठी नवरात्रि", image: "6-day.jpg", details: ["कात्यायनी माता तेजस्वी और पराक्रमी हैं।", "उनकी पूजा से शक्ति और साहस मिलता है।", "वे देवी दुर्गा का रूप हैं।"] },
-  { name: "कालरात्रि माता", day: "सप्तमी नवरात्रि", image: "navratri-day-7.avif", details: ["कालरात्रि माता अंधकार का नाश करती हैं।", "उनकी पूजा से भय दूर होता है।", "वे शक्ति और सुरक्षा की देवी हैं।"] },
-  { name: "महागौरी माता", day: "अष्टमी नवरात्रि", image: "Maa-Mahagauri-8.avif", details: ["महागौरी माता शांति और शुद्धि की देवी हैं।", "उनकी पूजा से रोग और नकारात्मकता दूर होती है।", "वे सुंदरता और पवित्रता की देवी हैं।"] },
-  { name: "सिद्धिदात्री माता", day: "नवमी नवरात्रि", image: "nav-9.webp", details: ["सिद्धिदात्री माता सभी सिद्धियों की प्रदाता हैं।", "उनकी पूजा से सफलता और समृद्धि मिलती है।", "वे ज्ञान और शक्ति की देवी हैं।"] },
-];
+  <script>
+    const mataData = [
+      {
+        name: "शैलपुत्री माता",
+        day: "(प्रथम नवरात्रि)",
+        image: "Navratri_Day_1.webp",
+        details: [
+          " माता शैलपुत्री: नवदुर्गा का प्रथम स्वरूप माता शैलपुत्री नवदुर्गा के नौ रूपों में से पहली(प्रथम) देवी हैं, जिनकी उपासना शारदीय और चैत्र नवरात्रि के पहले दिन की जाती है 'शैल' का अर्थ होता है पर्वत, और 'पुत्री' का अर्थ होता है बेटी। इसलिए, उन्हें पर्वतराज हिमालय की पुत्री कहा जाता है। ये देवी शक्ति, साहस और दृढ़ता का प्रतीक हैं। पौराणिक कथाओं के अनुसार, माता शैलपुत्री अपने पिछले जन्म में प्रजापति दक्ष की पुत्री 'सती' थीं। उन्होंने अपने पिता द्वारा भगवान शिव का अपमान किए जाने पर योगाग्नि से स्वयं को भस्म कर दिया था। अगले जन्म में उन्होंने हिमालय के यहाँ जन्म लिया और शैलपुत्री नाम से विख्यात हुईं। इस जन्म में भी उन्होंने घोर तपस्या करके भगवान शिव को ही पति रूप में प्राप्त किया और उनकी अर्धांगिनी बनीं। इसीलिए उन्हें पार्वती और हेमवती के नाम से भी जाना जाता है।उनका स्वरूप अत्यंत शांत और सरल है। उनका वाहन वृषभ(बैल) है, जिसके कारण उन्हें वृषारूढ़ा भी कहा जाता है। माता के दाहिने हाथ में त्रिशूल है, जो धर्म, अर्थ और मोक्ष का प्रतीक है, और बाएँ हाथ में कमल का पुष्प सुशोभित है। नवरात्रि के पहले दिन इनकी पूजा का विशेष महत्व है क्योंकि यह आध्यात्मिक यात्रा की नींव रखती हैं। साधक अपनी योग साधना को मूलाधार चक्र में स्थित करके यहीं से शुरू करते हैं। माता शैलपुत्री की आराधना से भक्तों को स्थिरता, सुरक्षा, मानसिक शांति और समस्त मनोवांछित फल प्राप्त होते हैं। इन्हें समस्त वन्य जीवों की रक्षक भी माना जाता है। इनकी शक्ति अनंत और महिमा अपरम्पार है। "
+        ]
+      },
+      { name: "ब्रह्मचारिणी माता", day: "(द्वितीय नवरात्रि)", image: "Navratri_Day_2.webp", details: ["माता ब्रह्मचारिणी: नवदुर्गा का द्वितीय स्वरूप माता ब्रह्मचारिणी नवदुर्गा के दूसरे स्वरूप में पूजी जाती हैं, जिनकी उपासना नवरात्रि के दूसरे दिन होती है। ब्रह्म' का अर्थ है तपस्या, और 'चारिणी' का अर्थ है आचरण करने वाली, अर्थात् तप का आचरण करने वाली देवी।ये स्वरूप माता पार्वती का है जब उन्होंने भगवान शिव को पति रूप में पाने के लिए हजारों वर्षों तक कठोर तप किया था।इन्होंने वर्षों तक निराहार रहकर और केवल बेलपत्र तथा फल खाकर तपस्या की थी, जिसके कारण इनका नाम ब्रह्मचारिणी पड़ा।उनके इस तप के कारण ही देवता, ऋषि-मुनि और सभी प्राणी उनसे भयभीत और प्रभावित थे।इनका स्वरूप अत्यंत शांत, सौम्य और तपस्या से परिपूर्ण है।वे श्वेत वस्त्र धारण किए हुए हैं और उनके मुख पर अलौकिक तेज है।उनके दाहिने हाथ में जप माला और बाएँ हाथ में कमंडल सुशोभित है।यह स्वरूप भक्तों को तप, त्याग, वैराग्य, सदाचार और संयम का संदेश देता है।इनकी उपासना से मनुष्य में आत्मबल, आत्मविश्वास और मनोबल की वृद्धि होती है।जो साधक सच्चे मन से इनकी पूजा करते हैं, उन्हें हर क्षेत्र में विजय और सफलता प्राप्त होती है।इनकी कृपा से व्यक्ति विपरीत परिस्थितियों में भी विचलित नहीं होता और अपने लक्ष्य पर स्थिर रहता है। ज्योतिष में, माता ब्रह्मचारिणी को मंगल ग्रह की नियंत्रक देवी माना जाता है। इनकी पूजा से मंगल ग्रह से संबंधित सभी दोष दूर होते हैं। इनकी आराधना से कुंडलिनी जागरण में सहायता मिलती है और शक्ति का प्रवाह स्वाधिष्ठान चक्र में स्थिर होता है। कथाओं के अनुसार, इनकी कठोर तपस्या से प्रसन्न होकर ही भगवान शिव ने उन्हें अपनी पत्नी के रूप में स्वीकार किया था।इसलिए, अविवाहित कन्याएँ मनचाहा वर प्राप्त करने के लिए भी इनकी विशेष पूजा करती हैं।माता ब्रह्मचारिणी अपने भक्तों को अक्षय पुण्य और असीम शांति का आशीर्वाद देती हैं। ये देवी हमें सिखाती हैं कि कठिन परिश्रम और अटूट निष्ठा से ही ईश्वर की प्राप्ति संभव है।"] },
 
-const rightPanel = document.getElementById('rightPanel');
-const overlay = document.getElementById('overlay');
+      { name: "चंद्रघंटा माता", day: "(तृतीया नवरात्रि)", image: "3rd ma.avif", details: ["माता चंद्रघंटा: नवदुर्गा का तृतीय स्वरूप 🔱माता चंद्रघंटा नवदुर्गा की तीसरी शक्ति हैं, जिनकी पूजा नवरात्रि के तीसरे दिन की जाती है। उनके मस्तक पर घंटे के आकार का अर्धचंद्र सुशोभित है, जिसके कारण इन्हें चंद्रघंटा कहा जाता है। यह स्वरूप शांति और वीरता का अद्भुत संगम है, जो भक्तों को अभय प्रदान करता है। इनका रंग स्वर्ण के समान चमकीला होता है और ये बाघ (सिंह) पर विराजमान रहती हैं। माता के इस स्वरूप में वे दस भुजाओं वाली हैं, जिनमें उन्होंने विभिन्न अस्त्र-शस्त्र धारण कर रखे हैं। इनके हाथों में खड्ग, धनुष-बाण, गदा, त्रिशूल और कमल जैसे दिव्य अस्त्र-शस्त्र दिखाई देते हैं। घंटे जैसी ध्वनि से ये अपने भक्तों को भय से मुक्त करती हैं और दुष्टों का नाश करती हैं। ऐसा माना जाता है कि इनके घंटे की ध्वनि इतनी भयंकर होती है कि दैत्य और राक्षस थर्रा उठते हैं। इनकी कृपा से साधक में वीरता, निडरता और विनम्रता का संचार होता है। जो भक्त सच्चे मन से इनकी उपासना करते हैं, उनके समस्त कष्ट, पाप और बाधाएँ दूर हो जाती हैं। इनकी पूजा से व्यक्ति में सौम्यता और दिव्य तेज की वृद्धि होती है, जिससे उनका व्यक्तित्व प्रभावशाली बनता है। यह स्वरूप हमें सिखाता है कि जीवन में शक्ति और विनम्रता दोनों का संतुलन आवश्यक है। साधना के मार्ग पर, यह देवी शक्ति को मणिपूर चक्र में स्थिर करने में सहायता करती हैं। इनकी आराधना करने वाला व्यक्ति सहज ही सभी प्रकार के भय और शत्रु बाधाओं से मुक्त हो जाता है। माता चंद्रघंटा को न्याय की देवी भी कहा जाता है, जो अपने भक्तों के कर्मों के अनुसार फल देती हैं। इनकी उपासना से सुख-शांति, समृद्धि और जीवन में एकाग्रता प्राप्त होती है। विवाहित महिलाएं सुखद दांपत्य जीवन और अविवाहित कन्याएँ शीघ्र विवाह के लिए इनकी पूजा करती हैं। इन्हें पूजने से अलौकिक वस्तुओं के दर्शन होते हैं, और व्यक्ति को दिव्य ध्वनि सुनाई देने लगती है। इनकी भक्ति से साधक के चेहरे पर कान्ति और आभा बढ़ती है, और वे सदैव प्रसन्न रहते हैं।"] },
 
-function goToMain(){
-  document.getElementById('landing').style.display = 'none';
-  document.getElementById('mainPage').style.display = 'flex';
-  loadBoxes();
-}
+      { name: "कूष्मांडा माता", day: "(चतुर्थी नवरात्रि)", image: "Navratri_Day_4.webp", details: ["माता कूष्मांडा: नवदुर्गा का चतुर्थ स्वरूप 🌞माता कूष्मांडा को सृष्टि की आदि जननी माना जाता है। मान्यता है कि उन्होंने अपनी मंद मुस्कान से अंडज ब्रह्मांड की रचना की थी, इसलिए इन्हें “कूष्मांडा” कहा जाता है। नवरात्रि के चौथे दिन इनकी पूजा की जाती है। इनका रूप तेजस्वी और दिव्य है, जो सूर्य के समान प्रकाशित होता है। माता सिंह पर आरूढ़ होती हैं और इनके आठ हाथ हैं, इसलिए इन्हें अष्टभुजा देवी भी कहा जाता है। इनके हाथों में कमंडल, धनुष-बाण, कमल, अमृतकलश, चक्र, गदा और जपमाला होती है तथा एक हाथ अभय मुद्रा में रहता है। यह स्वरूप ऊर्जा, स्वास्थ्य और जीवनशक्ति का प्रतीक है।माता कूष्मांडा की आराधना से आयु, यश, बल और आरोग्य की प्राप्ति होती है। माना जाता है कि उनकी कृपा से साधक को रोग और दोषों से मुक्ति मिलती है। यह देवी साधना पथ पर अनाहत चक्र में शक्ति को स्थिर करती हैं। इनकी उपासना से आत्मविश्वास बढ़ता है और जीवन में प्रकाश फैलता है। भक्तों को उनके कार्यों में सफलता, शांति और सकारात्मकता का वरदान मिलता है। माता का स्मरण करने से घर में सुख-समृद्धि और उन्नति आती है।वास्तविक रूप से, यह स्वरूप हमें सिखाता है कि मुस्कान और सकारात्मकता से ही संसार की सबसे बड़ी समस्याओं का समाधान संभव है। इनकी भक्ति से साधक का जीवन आलोकमय हो जाता है और उसके हृदय में करुणा, शक्ति और साहस का संचार होता है।"] },
 
-function loadBoxes(){
-  mataData.forEach(mata => {
-    const box = document.createElement('div');
-    box.className = 'mataBox';
-    box.innerHTML = `
+      { name: "स्कंदमाता", day: "(पंचमी नवरात्रि)", image: "day-5.jpg", details: ["माता स्कंदमाता: नवदुर्गा का पंचम स्वरूप 🌺 माता स्कंदमाता को नवदुर्गा का पाँचवाँ स्वरूप माना जाता है। वे भगवान कार्तिकेय (स्कंद) की माता हैं, इसलिए इनका नाम स्कंदमाता पड़ा। इनकी पूजा नवरात्रि के पाँचवें दिन की जाती है। माता का स्वरूप अत्यंत करुणामयी और मातृत्व की भावना से परिपूर्ण है। वे सिंह पर सवार रहती हैं और उनकी चार भुजाएँ हैं। दो हाथों में कमल पुष्प, एक हाथ में स्कंद कुमार को गोद में धारण करती हैं और चौथा हाथ वरमुद्रा में रहता है। इसलिए इन्हें पद्मासना देवी भी कहा जाता है। माता स्कंदमाता शांति, करुणा और मातृत्व का प्रतीक हैं। उनकी उपासना करने से भक्त को अपार भक्ति, ज्ञान और वैभव की प्राप्ति होती है। जो साधक श्रद्धा से उनकी आराधना करता है, उसका जीवन सौम्यता और समृद्धि से भर जाता है। माता की कृपा से व्यक्ति के भीतर दया, प्रेम और सहनशीलता का संचार होता है। विशेषकर संतान प्राप्ति और उनके उत्तम भविष्य के लिए माता स्कंदमाता की पूजा अत्यंत फलदायी मानी जाती है।इनकी भक्ति से हृदय का विषाद मिटता है और मन में दिव्यता का संचार होता है। यह स्वरूप हमें यह सिखाता है कि मातृत्व केवल स्नेह नहीं बल्कि शक्ति का भी स्वरूप है। माता स्कंदमाता साधक के विशुद्ध चक्र को जागृत करती हैं, जिससे व्यक्ति को वाणी में मधुरता और विचारों में शुद्धि प्राप्त होती है। जो लोग सच्चे मन से पंचमी के दिन माता स्कंदमाता की पूजा करते हैं, उनके जीवन से शत्रु, रोग और बाधाएँ दूर हो जाती हैं। उनकी कृपा से घर-परिवार में सुख-शांति और उन्नति बनी रहती है।"] },
+      { name: "कात्यायनी माता", day: "(षष्ठी नवरात्रि)", image: "6-day.jpg", details: ["नवरात्रि का छठा दिन माँ कात्यायनी को समर्पित है, जो देवी दुर्गा का एक अत्यंत शक्तिशाली और उग्र स्वरूप हैं, जिन्हें बुराई और नकारात्मकता का नाश करने वाली माना जाता है। उनका नाम महर्षि कात (Kata) के नाम से पड़ा, क्योंकि उन्होंने महर्षि की इच्छा पूरी करने के लिए उनकी पुत्री के रूप में जन्म लिया था, इसलिए उन्हें कात की अयनी (पुत्री) कहा जाता है। वह विशेष रूप से शक्तिशाली राक्षस महिषासुर का वध करने से जुड़ी हुई हैं, हालाँकि कुछ ग्रंथों में यह कार्य उनके व्यापक रूप से पहचाने जाने वाले रूप, दुर्गा को भी समर्पित है। देवी को सामान्यतः चार भुजाओं के साथ चित्रित किया जाता है, जो उनकी सर्वव्यापी शक्ति का प्रतीक है; वह आमतौर पर एक हाथ में तलवार (या कभी-कभी त्रिशूल) और दूसरे में कमल का फूल धारण करती हैं, जबकि शेष दो हाथ क्रमशः वरद (वरदान देने) और अभय (भय मुक्ति) मुद्राओं में होते हैं। माँ कात्यायनी एक शानदार सिंह पर विराजमान होती हैं, जो साहस और बल का प्रतिनिधित्व करता है। उनका रंग अक्सर चमकीला और तेजस्वी बताया जाता है। भक्त उन्हें शक्ति, साहस और आध्यात्मिक बल प्राप्त करने के लिए पूजते हैं, क्योंकि माना जाता है कि वह मुक्ति और पापों से छुटकारा दिलाती हैं। उन्हें सुखी वैवाहिक जीवन चाहने वाले लोग भी पूजते हैं, प्राचीन काल में कुछ क्षेत्रों में अविवाहित लड़कियाँ अच्छे पति (जैसे भगवान कृष्ण) की प्राप्ति के लिए उनकी पूजा करती थीं। उनका मंत्र है: ओम देवी कात्यायन्यै नमः। इस दिन हरा या लाल रंग पहनना शुभ माना जाता है, क्योंकि यह नवीनीकरण, ऊर्जा और जुनून का प्रतीक है। योगिक प्रणाली में उन्हें आज्ञा चक्र (तीसरा नेत्र चक्र) की नियंत्रक देवी माना जाता है, इसलिए उनकी पूजा से मन में एकाग्रता और स्पष्टता आती है। पारंपरिक मान्यताओं के अनुसार, उन्हें अक्सर शहद (मधु) का भोग लगाया जाता है। माँ कात्यायनी की पूजा शत्रुओं पर विजय सुनिश्चित करती है, बाधाओं को दूर करती है, और भक्त को धर्म, अर्थ, काम, और मोक्ष का आशीर्वाद देती है। इस दिन की पूजा नवरात्रि में एक महत्वपूर्ण बदलाव को चिन्हित करती है, जो दिव्य माँ के अधिक आक्रामक और शक्तिशाली पहलुओं की ओर ले जाती है। उनका भयानक फिर भी दयालु रूप भक्तों को सभी प्रकार के भय से बचाता है, परम सुरक्षा और शांति की भावना पैदा करता है। कहा जाता है कि उनके भक्त एक ऐसा आध्यात्मिक संबंध अनुभव करते हैं जो सांसारिक मोह से परे होता है।"] },
+      { name: "कालरात्रि माता", day: "(सप्तमी नवरात्रि)", image: "ma kali.avif", details: ["नवरात्रि का सातवां दिन माँ कालरात्रि को समर्पित है, जो देवी दुर्गा का सातवाँ और सबसे भयंकर स्वरूप हैं, लेकिन वह अपने भक्तों के लिए हमेशा शुभ फल प्रदान करती हैं, इसलिए उन्हें शुभंकरी भी कहा जाता है। वह अज्ञानता के अंधकार को नष्ट करके ज्ञान का प्रकाश लाती हैं और सभी प्रकार के डर और भय को दूर करती हैं। उनके शरीर का रंग घने अंधकार की तरह काला है और उनके बाल बिखरे हुए हैं; उनकी तीन भयंकर गोल आँखें हैं और उनकी श्वास से अग्नि निकलती रहती है, जो उनके प्रचंड रूप को दर्शाती है। माँ कालरात्रि की चार भुजाएं हैं; उनके दाहिने हाथ हमेशा क्रमशः वरद (वरदान) और अभय (भय मुक्ति) मुद्राओं में होते हैं, जबकि उनके बाएं हाथों में वह एक खड्ग (तलवार) और एक लोहे का काँटा धारण करती हैं। वह एक गधे (गर्दभ) की सवारी करती हैं। उनकी पूजा करने से ग्रहों के दुष्प्रभाव समाप्त होते हैं, और बुरी आत्माएं, भूत-प्रेत तथा नकारात्मक शक्तियाँ उनके नाम से ही दूर भाग जाती हैं। इस दिन बैंगनी (Purple) या गहरा नीला (Dark Blue) रंग पहनना शुभ माना जाता है, क्योंकि यह शक्ति और परिवर्तन का प्रतीक है। तांत्रिक और योगिक साधना करने वाले साधकों के लिए यह दिन विशेष रूप से महत्वपूर्ण होता है, क्योंकि इस दिन उनकी साधना सहस्रार चक्र को जागृत करने में मदद करती है, जिससे मोक्ष के द्वार खुलते हैं। भक्त अकाल मृत्यु के भय से मुक्ति पाने के लिए उनकी पूजा करते हैं। उन्हें गुड़ या गुड़ से बने भोग अर्पित करना शुभ माना जाता है। उनका मंत्र है: ओम देवी कालरात्र्यै नमः। वह भक्त के जीवन से सभी संकटों और पापों को जड़ से खत्म कर देती हैं। उनका स्वरूप अत्यंत भयावह होने के बावजूद, वह अपने भक्तों के लिए माँ के समान ममतामयी हैं और उनकी रक्षा करती हैं। उनकी पूजा से जीवन में आत्मविश्वास, साहस और निडरता आती है। वह अंधकार पर प्रकाश की विजय का प्रतीक हैं।"] },
+
+      { name: "महागौरी माता", day: "(अष्टमी नवरात्रि)", image: "Maa-Mahagauri-8.avif", details: ["नवरात्रि का आठवां दिन माँ महागौरी को समर्पित है, जो देवी दुर्गा का आठवाँ स्वरूप हैं और अपने भक्तों के लिए शांति और समृद्धि लाती हैं। उन्हें सौंदर्य और पवित्रता की देवी माना जाता है। माँ महागौरी की कथा के अनुसार, उन्होंने भगवान शिव को पति के रूप में पाने के लिए कठोर तपस्या की थी, जिसके कारण उनका शरीर मिट्टी और धूल से काला पड़ गया था। शिव ने प्रसन्न होकर उनके ऊपर गंगाजल डाला, जिससे उनका शरीर बिजली के समान अत्यंत गोरा और कांतिमान हो गया, इसलिए उनका नाम महागौरी पड़ा। उन्हें श्वेत वृषभ (सफेद बैल) पर सवार दिखाया जाता है, जो धर्म और पवित्रता का प्रतीक है। उनकी चार भुजाएं हैं; उनके एक हाथ में त्रिशूल, दूसरे में डमरू होता है, जबकि अन्य दो हाथ क्रमशः अभय और वरद मुद्राओं में रहते हैं। इस दिन मोरपंखी हरा (Peacock Green) या रानी गुलाबी (Rani Pink) रंग पहनना अत्यंत शुभ माना जाता है। उनकी पूजा का विशेष महत्व है, क्योंकि इस दिन की पूजा से भक्तों के सभी पाप धुल जाते हैं और उन्हें अक्षय पुण्य प्राप्त होता है। उन्हें अन्नपूर्णा का रूप भी माना जाता है, इसलिए उन्हें नारियल या मिठाई का भोग लगाया जाता है। उनका मंत्र है: ओम देवी महागौर्यै नमः। आठवें दिन की पूजा को दुर्गाष्टमी या महाष्टमी भी कहा जाता है, जो नवरात्रि के सबसे महत्वपूर्ण दिनों में से एक है। इस दिन कन्या पूजन (छोटी कन्याओं की पूजा और भोजन) का विधान है, जिसे कई भक्त नौवें दिन के बजाय आठवें दिन भी करते हैं। माँ महागौरी सुख-समृद्धि, धन और अच्छा स्वास्थ्य प्रदान करती हैं। वह भक्तों के कष्टों को हरने वाली और जीवन को आनंदमय बनाने वाली हैं। उनकी उपासना से मनुष्य निर्दोष और पवित्र हो जाता है। वह भक्तों को सही मार्ग दिखाती हैं। यह दिन नौ दिवसीय उत्सव में आठवें पड़ाव की पूर्णता का प्रतीक है।"] },
+
+      { name: "सिद्धिदात्री माता", day: "(नवमी नवरात्रि)", image: "nav-9.webp", details: ["नवरात्रि का नौवां और अंतिम दिन माँ सिद्धिदात्री को समर्पित है, जो देवी दुर्गा का नौवाँ स्वरूप हैं और सभी आठ सिद्धियों (अणिमा, महिमा, गरिमा, लघिमा, प्राप्ति, प्राकाम्य, ईशित्व और वशित्व) की दाता मानी जाती हैं। उनका नाम ही 'सिद्धि (अलौकिक शक्तियां)' और 'दात्री (देने वाली)' से बना है, जिसका अर्थ है सिद्धियाँ प्रदान करने वाली देवी। यह माना जाता है कि भगवान शिव ने भी उनसे सिद्धियाँ प्राप्त की थीं, जिसके बाद उनका आधा शरीर देवी का हो गया और वे अर्धनारीश्वर कहलाए। देवी कमल पर विराजमान होती हैं और उनकी चार भुजाएं हैं; वह दाहिनी भुजाओं में चक्र और गदा धारण करती हैं, जबकि बाईं भुजाओं में शंख और कमल का फूल सुशोभित होता है। उनका वाहन सिंह है, हालाँकि कुछ चित्रणों में उन्हें कमल पर विराजमान दिखाया गया है। उनकी पूजा करने से भक्तों को भौतिक सुख और मोक्ष दोनों की प्राप्ति होती है। इस दिन गुलाबी (Pink) या लाल (Red) रंग पहनना बेहद शुभ माना जाता है, जो पूर्णता और सफलता का प्रतीक है। उनकी आराधना से भक्तों की सभी इच्छाएं और मनोकामनाएं पूरी होती हैं। देवी सिद्धिदात्री सभी प्रकार के ज्ञान और शक्ति का अंतिम स्रोत हैं। भोग के रूप में उन्हें तिल या हलवा-पूरी अर्पित करना शुभ माना जाता है। उनका मंत्र है: ओम देवी सिद्धिदात्र्यै नमः। यह दिन नवरात्रि पर्व की समाप्ति और पूजा के पूर्ण फल की प्राप्ति का सूचक है। इस दिन कन्या पूजन (छोटी लड़कियों को भोजन कराना) का विशेष महत्व है, क्योंकि उन्हें देवी का रूप माना जाता है। माँ सिद्धिदात्री भक्तों के भीतर दिव्य ऊर्जा का संचार करती हैं और उन्हें आध्यात्मिक पथ पर अंतिम सफलता प्रदान करती हैं। उनका स्वरूप अत्यंत शांत, प्रसन्न और करुणामय है। वह भक्तों को निर्भयता और सफलता का आशीर्वाद देती हैं। उनकी पूजा से व्यक्ति अज्ञानता के बंधनों से मुक्त हो जाता है। यह नौ दिनों की तपस्या का निष्कर्ष है, जो जीवन में संतुलन और परम आनंद लाता है।"] },
+
+    ];
+
+    const rightPanel = document.getElementById('rightPanel');
+    const overlay = document.getElementById('overlay');
+
+    function goToMain() {
+      document.getElementById('landing').style.display = 'none';
+      document.getElementById('mainPage').style.display = 'flex';
+      loadBoxes();
+    }
+
+    function loadBoxes() {
+      mataData.forEach(mata => {
+        const box = document.createElement('div');
+        box.className = 'mataBox';
+        box.innerHTML = `
       <img src="${mata.image}" alt="${mata.name}">
       <h3>${mata.name}</h3>
       <p>${mata.day}</p>
     `;
-    box.onclick = () => showOverlay(mata);
-    rightPanel.appendChild(box);
-  });
-}
+        box.onclick = () => showOverlay(mata);
+        rightPanel.appendChild(box);
+      });
+    }
 
-function showOverlay(mata){
-  document.getElementById('overlayImg').src = mata.image;
-  document.getElementById('overlayName').innerText = mata.name;
-  document.getElementById('overlayDay').innerText = mata.day;
-  document.getElementById('overlayText1').innerText = mata.details[0];
-  document.getElementById('overlayText2').innerText = mata.details[1];
-  document.getElementById('overlayText3').innerText = mata.details[2];
-  overlay.style.display = 'flex';
-}
+    function showOverlay(mata) {
+      document.getElementById('overlayImg').src = mata.image;
+      document.getElementById('overlayName').innerText = mata.name;
+      document.getElementById('overlayDay').innerText = mata.day;
+      document.getElementById('overlayText1').innerText = mata.details[0];
+      document.getElementById('overlayText2').innerText = mata.details[1];
+      document.getElementById('overlayText3').innerText = mata.details[2];
+      overlay.style.display = 'flex';
+    }
 
-function closeOverlay(){
-  overlay.style.display = 'none';
-}
-</script>
+    function closeOverlay() {
+      overlay.style.display = 'none';
+    }
+  </script>
 </body>
+
 </html>
